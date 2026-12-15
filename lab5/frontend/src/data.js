@@ -1,5 +1,11 @@
 export const books = [
   {
+    name: "React Clean Code: A Handbook of Agile Software Craftsmanship",
+    price: 423,
+    rating: 4.9,
+    image: "https://images.example.com/books/clean-code.jpg"
+  },
+  {
     name: "Clean Code: A Handbook of Agile Software Craftsmanship",
     price: 42.99,
     rating: 4.7,
