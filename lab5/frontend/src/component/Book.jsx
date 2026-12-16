@@ -1,43 +1,30 @@
-const Book = ({ name, price, rating, image }) => {
-  const placeholder = `https://placehold.co/320x420/171717/ffffff?text=${encodeURIComponent(name)}`;
-
+function Book(props) {
   return (
-    <article className="group flex w-full max-w-[320px] flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-900">
+    <div className="flex flex-col h-full">
+      <div className="aspect-[2/3] w-full overflow-hidden bg-gray-100">
         <img
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          src={image}
-          alt={name}
-          onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = placeholder;
-          }}
+          src={props.image}
+          alt={props.name}
+          className="h-full w-full object-cover object-center transition-transform duration-300 hover:scale-105"
         />
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-3 p-4">
-        <h3 className="line-clamp-2 text-base font-semibold leading-snug text-neutral-900">
-          {name}
-        </h3>
+      <div className="flex flex-1 flex-col justify-between p-4">
+        <h1 className="text-lg font-semibold text-gray-900 line-clamp-2">
+          {props.name}
+        </h1>
 
-        <div className="flex items-center justify-between pt-1">
-          <p
-            className="inline-flex items-center gap-1 text-sm font-medium text-amber-600"
-            aria-label={`Rating ${rating} out of 5`}
-          >
-            <span aria-hidden="true" className="text-base leading-none text-amber-500">
-              ★
-            </span>
-            <span>{rating}</span>
-          </p>
-
-          <p className="text-base font-bold tabular-nums text-neutral-900">
-            ${price.toFixed(2)}
-          </p>
+        <div className="mt-4 flex items-center justify-between pt-3 border-t border-gray-100">
+          <h2 className="text-base font-bold text-indigo-600">
+            {props.price}
+          </h2>
+          <h2 className="inline-flex items-center rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20">
+            ★ {props.rating}
+          </h2>
         </div>
       </div>
-    </article>
+    </div>
   );
-};
+}
 
 export default Book;

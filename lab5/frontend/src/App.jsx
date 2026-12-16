@@ -1,17 +1,18 @@
 import BookList from "./components/BookList";
-import Mybutton from "./components/Mybutton";
-import productlist from "./components/productlist";
+import MyButton from "./components/MyButton";
+import ProductList from "./components/ProductList";
+
 
 function App() {
   return (
     <>
       {/* <h2>List of Books</h2>
       <BookList /> */}
-      {/* <Mybutton/> */}
-      {/* <prodcutlist/> */}
-      <productlist/>
-
+      {/* <MyButton /> */}
+      {/* <MyButton /> */}
+      <ProductList/>
     </>
   );
 }
+
 export default App;
